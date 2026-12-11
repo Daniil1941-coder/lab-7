@@ -7,7 +7,7 @@ Exercise 4: display with CSS
 4.2 students.css
     student { display: block; }
     name    { font-weight: bold; }
-    marks   { color: rgba(255, 0, 0, 0.568); }
+    marks   { color: crimson; }
 
 4.3 With CSS only
 
