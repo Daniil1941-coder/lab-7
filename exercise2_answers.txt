@@ -1,0 +1,31 @@
+Exercise 2: elements, attributes and special characters
+
+File: scratch.xml (root element <test>)
+
+2.1 Asha as one empty element
+  <student roll="r1" name="Asha" city="Tashkent" marks="82" email="asha@amity.uz"/>
+
+  Second email as an attribute (scratch_duplicate.xml):
+  <student ... email="asha@amity.uz" email="asha2@gmail.com"/>
+
+  What happens: the file is no longer well-formed. The parser stops with
+  "duplicate attribute: line 3" (Chrome / xmllint: "Attribute email redefined").
+  Rule: an attribute name may appear only once in a start tag.
+
+  How child elements solve it: an element can repeat, so Asha gets
+  two <email> children:
+    <student roll="r1">
+      <name>Asha</name><city>Tashkent</city><marks>82</marks>
+      <email>asha@amity.uz</email>
+      <email>asha2@gmail.com</email>
+    </student>
+  Rule of thumb: data that can repeat -> element;
+  a single fact that describes the element (like roll) -> attribute.
+
+2.2 <rule> with the text  marks < 40 & city = "Bukhara"
+  With entities:  <rule>marks &lt; 40 &amp; city = "Bukhara"</rule>
+  With CDATA:     <rule><![CDATA[marks < 40 & city = "Bukhara"]]></rule>
+
+  Both give exactly the same text in the browser.
+  < and & must be escaped in normal text (< starts a tag, & starts an entity).
+  Inside CDATA the parser does not treat < and & as markup, so no escaping.

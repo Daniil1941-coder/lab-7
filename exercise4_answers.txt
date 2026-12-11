@@ -1,0 +1,22 @@
+Exercise 4: display with CSS
+
+4.1 Line 2 of students.xml:
+    <?xml-stylesheet type="text/css" href="students.css"?>
+    (later changed to text/xsl for exercise 5)
+
+4.2 students.css
+    student { display: block; }
+    name    { font-weight: bold; }
+    marks   { color: rgba(255, 0, 0, 0.568); }
+
+4.3 With CSS only
+
+    Show the roll number - partly. student::before { content: attr(roll); }
+      prints it as text, but you can't style it as a real column.
+    Sort by marks - NOT possible. CSS shows the elements in the order they
+      are in the file, it can't reorder them.
+    Add a column heading - NOT really. class::before { content: "..."; }
+      only adds a line of text, there is no real table and no columns.
+
+    So CSS can only decorate elements that already exist.
+    To sort, add headings and build a table we need XSLT (exercise 5).

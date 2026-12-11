@@ -1,0 +1,21 @@
+Exercise 1: make it well-formed
+
+Line numbers refer to students_broken.xml (one student per line, as in the worksheet).
+
+| # | Line | Error                                        | Rule it broke                                              | Fix                                   |
+|---|------|----------------------------------------------|------------------------------------------------------------|---------------------------------------|
+| 1 | 2    | <class name=CSIT248>                         | Attribute values must be in quotes                         | name="CSIT248"                        |
+| 2 | 3    | <Name>Asha</name>                            | XML is case-sensitive: start and end tags must match       | <name>Asha</name>                     |
+| 3 | 4    | <marks>35</student>                          | Every start tag must have an end tag                       | <marks>35</marks>                     |
+| 4 | 5    | <name>Dilnoza<city></name>Tashkent</city>    | Elements must be properly nested (close in reverse order)  | <name>Dilnoza</name><city>Tashkent</city> |
+| 5 | 8    | <class name="CSIT249"/> after </class>       | A document must have exactly one root element              | delete the second <class> element     |
+
+Parser messages, in the order they appear (each fixed before the next shows up):
+1. not well-formed (invalid token): line 2
+2. mismatched tag: line 3
+3. mismatched tag: line 4
+4. mismatched tag: line 5
+5. junk after document element: line 8
+
+After the 5 fixes, students.xml is well-formed:
+xmllint --noout students.xml   -> prints nothing

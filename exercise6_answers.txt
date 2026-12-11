@@ -1,0 +1,25 @@
+Exercise 6: one change, three files
+
+6.1 New student in students.xml:
+    <student roll="r5"><name>Daniil</name><city>Tashkent</city><marks>75</marks></student>
+
+6.2 Prediction (before running anything)
+    Valid?  Yes - roll r5 is unique and starts with a letter, the order is
+            name, city, marks, and email is optional (email?).
+    Row:    3rd row, between Asha (82) and Timur (48), because of the sort.
+    Result: Distinction, because 75 >= 75. Also (T), because the city is Tashkent.
+
+6.3 Check
+    xmllint --noout --valid students.xml  -> no message, valid
+    xsltproc students.xsl students.xml > out.html:
+      Dilnoza (T) 100 Distinction
+      Asha (T)     82 Distinction
+      Daniil (T)   75 Distinction
+      Timur        48 Pass
+      Ravi         35 Fail
+    The prediction was right.
+
+    Neither the DTD nor the XSL file needed a change. The DTD describes the
+    rules for ANY student (student+), not a fixed number of them, and the XSL
+    uses for-each, which repeats for every student it finds. So the data can
+    grow without touching the rules or the layout.

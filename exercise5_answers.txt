@@ -1,0 +1,40 @@
+Exercise 5: transform with XSLT
+
+Blanks: match="/"   for-each select="class/student"   value-of select="marks"
+
+5.1 xsltproc students.xsl students.xml > out.html
+    4 rows in file order: Asha 82, Ravi 35, Dilnoza 100, Timur 48.
+
+5.2 value-of vs for-each
+    <p><xsl:value-of select="class/student/name"/></p> shows only ONE name: Asha.
+    value-of prints the first selected node; for-each repeats for every node.
+
+5.3 Element vs attribute
+    Roll column:  <xsl:value-of select="@roll"/>  -> r1, r2, r3, r4
+    Heading:      <h2>Class <xsl:value-of select="class/@name"/></h2> -> Class CSIT248
+    Without @ (select="roll"): the Roll column is empty, because it looks for a
+    child ELEMENT <roll>, and there is none. roll is an attribute, so it needs @.
+
+5.4 Text vs number sort
+    <xsl:sort select="marks"/> sorts as text: 100, 35, 48, 82.
+    100 is at the top, because as text "1" comes before "3", "4", "8".
+    With data-type="number" order="descending":
+    Dilnoza 100, Asha 82, Timur 48, Ravi 35.
+
+5.5 xsl:if
+    <xsl:if test="city = 'Tashkent'"> (T)</xsl:if> after the name
+    -> Dilnoza (T) and Asha (T).
+
+5.6 xsl:choose
+    <xsl:choose>
+      <xsl:when test="marks &gt;= 75">Distinction</xsl:when>
+      <xsl:when test="marks &gt;= 40">Pass</xsl:when>
+      <xsl:otherwise>Fail</xsl:otherwise>
+    </xsl:choose>
+    -> Distinction, Distinction, Pass, Fail.
+
+5.7 Swapping the two xsl:when
+    Dilnoza (100) and Asha (82) get Pass instead of Distinction.
+    choose takes the FIRST when that is true, and 100 >= 40 is already true,
+    so the >= 75 test is never reached. Order matters: put the strictest test first.
+    (Swapped back afterwards.)

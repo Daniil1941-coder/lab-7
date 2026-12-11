@@ -1,0 +1,34 @@
+Exercise 3: write a DTD and test it
+
+3.1 The 4 blanks
+  <!ELEMENT class   (student+)>                 + = one or more students
+  <!ELEMENT student (name, city, marks, email?)> ? = email is optional (zero or one)
+  <!ATTLIST student roll ID #REQUIRED>          ID = unique value, #REQUIRED = mandatory
+
+  Validate: xmllint --noout --valid students.xml  -> no message, the file is valid
+
+3.2 External DTD
+  The 8 rules are moved to students.dtd, and students.xml now has:
+    <!DOCTYPE class SYSTEM "students.dtd">
+  Validate again -> no message, still valid.
+
+3.3 One change at a time (each undone afterwards)
+
+| Change                         | Well-formed? | Valid? | What the error says                                                        |
+|--------------------------------|--------------|--------|----------------------------------------------------------------------------|
+| a. Ravi's city before his name | yes          | no     | Element student content does not follow the DTD, expecting                 |
+|                                |              |        | (name , city , marks , email?), got (city name marks)                      |
+| b. Delete Timur's roll         | yes          | no     | Element student does not carry attribute roll                              |
+| c. Ravi's roll -> r1           | yes          | no     | ID r1 already defined                                                      |
+| d. Dilnoza's roll -> 3         | yes          | no     | Syntax of value for attribute roll of student is not valid                 |
+|                                |              |        | (an ID must start with a letter or _, not a digit)                         |
+| e. Two email elements for Ravi | yes          | no     | Element student content does not follow the DTD, expecting                 |
+|                                |              |        | (name , city , marks , email?), got (name city marks email email)          |
+| f. Timur's marks -> abc        | yes          | yes    | no error: #PCDATA accepts any text, a DTD cannot check that it is a number |
+| g. Delete Timur's </marks>     | no           | no     | Opening and ending tag mismatch: marks and student                         |
+|                                |              |        | (not well-formed, so it cannot be valid either)                            |
+
+3.4 Make change e valid by changing only the DTD
+  <!ELEMENT student (name, city, marks, email*)>
+  Replaced ? with *  (zero or one -> zero or more).
+  Then the two emails are valid, and the original file is still valid too.

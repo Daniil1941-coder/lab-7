@@ -1,0 +1,25 @@
+student {
+  display: block;
+}
+
+name {
+  font-weight: bold;
+}
+
+marks {
+  color: rgba(255, 0, 0, 0.568);
+}
+
+/* 4.3 roll number - works with attr() */
+student::before {
+  content: attr(roll) " ";
+}
+
+/* 4.3 heading - only fake text, not a real table header */
+class::before {
+  content: "Roll Name City Marks Email";
+  display: block;
+  font-weight: bold;
+}
+
+/* 4.3 sort by marks - not possible in CSS */

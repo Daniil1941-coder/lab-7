@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<test>
+  <student roll="r1" name="Asha" city="Tashkent" marks="82" email="asha@amity.uz" email="asha2@gmail.com"/>
+</test>
